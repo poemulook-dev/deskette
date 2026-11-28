@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deskette: Mac 바탕화면 위의 작은 카세트 플레이어</title>
+<meta name="description" content="Mac 바탕화면 위에 놓이는 작은 3D 카세트 플레이어입니다. 내 음악 파일로 테이프를 만들어 플레이어에 끌어 넣으면 재생됩니다. 무료이고 인터넷에 연결하지 않습니다.">
+<link rel="canonical" href="https://poemulook-dev.github.io/deskette/">
+<link rel="alternate" hreflang="ko" href="https://poemulook-dev.github.io/deskette/">
+<link rel="alternate" hreflang="en" href="https://poemulook-dev.github.io/deskette/en/">
+<link rel="alternate" hreflang="x-default" href="https://poemulook-dev.github.io/deskette/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deskette">
+<meta property="og:url" content="https://poemulook-dev.github.io/deskette/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Deskette: Mac 바탕화면 위의 작은 카세트 플레이어">
+<meta property="og:description" content="내 음악 파일로 테이프를 만들어 바탕화면 위 3D 플레이어에 끌어 넣으면 재생됩니다. 무료이고 인터넷에 연결하지 않습니다.">
+<meta property="og:image" content="https://poemulook-dev.github.io/deskette/site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="세이지색 카세트 플레이어와 줄노트 받침대 위의 테이프">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="site/img/favicon.png">
+<link rel="preload" href="site/fonts/DesketteHand-subset.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var target = null;
+    try {
+      var p = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+      var saved = localStorage.getItem("deskette-lang");
+      if (p === "en") target = "en";
+      else if (p !== "ko") {
+        if (saved === "en") target = "en";
+        else if (saved !== "ko" && !/^ko\b/i.test(navigator.language || "")) target = "en";
+      }
+    } catch (e) {}
+    if (target) location.replace("en/" + location.hash);
+  })();
+</script>
+<style>
+  @font-face {
+    font-family: "Deskette Hand";
+    src: url("site/fonts/DesketteHand-subset.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #f3eee4;
+    --paper: #fbf8f1;
+    --paper-line: #e6dccb;
+    --ink: #2f2a25;
+    --ink-soft: #6b6157;
+    --sage-deep: #456e6b;
+    --sage-tint: #dfe9e6;
+    --focus: #987025;
+    --radius: 14px;
+    --hand: "Deskette Hand", "Apple SD Gothic Neo", sans-serif;
+    --body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang="ko"] body { word-break: keep-all; }
+  .ui { overflow-wrap: anywhere; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--sage-deep); }
+  a:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* header */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(243, 238, 228, .92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--paper-line);
+  }
+  header.top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 34px; height: 34px; }
+  .brand span { font-family: var(--hand); font-size: 30px; line-height: 1; padding-top: 4px; }
+  nav.links { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 15px; }
+  nav.links a { color: var(--ink-soft); text-decoration: none; }
+  nav.links a:hover { color: var(--ink); text-decoration: underline; }
+  nav.links a.lang { color: var(--ink); border-bottom: 1px solid var(--ink-soft); }
+  @media (max-width: 720px) {
+    nav.links { gap: 16px; }
+    nav.links a.sec { display: none; }
+  }
+
+  /* hero */
+  .hero { padding: 60px 0 36px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px; align-items: center; }
+  .hero .wrap > * { min-width: 0; }
+  .eyebrow { font-size: 14px; color: var(--ink-soft); margin: 0 0 14px; }
+  h1 {
+    font-family: var(--hand);
+    font-weight: normal;
+    font-size: clamp(48px, 7vw, 76px);
+    line-height: 1.02;
+    margin: 0 0 18px;
+  }
+  .lede { font-size: 19px; color: var(--ink-soft); margin: 0 0 26px; max-width: 30em; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--sage-deep); color: #fff;
+    text-decoration: none;
+    padding: 13px 22px; border-radius: 10px;
+    font-weight: 600; font-size: 17px;
+  }
+  .btn:hover { background: #3c615e; }
+  .btn svg { width: 18px; height: 18px; }
+  .cta .sub { font-size: 14.5px; color: var(--ink-soft); }
+  .cta .sub a { color: var(--ink); }
+  .facts { margin: 22px 0 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--ink-soft);
+           display: flex; flex-wrap: wrap; gap: 2px 18px; }
+  .facts li { white-space: nowrap; }
+  .hero-art :is(img, video) { display: block; width: 100%; height: auto; }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+    .hero { padding-top: 36px; }
+  }
+
+  /* sections */
+  section { padding: 68px 0; }
+  .section-head { max-width: 640px; margin-bottom: 32px; }
+  h2 {
+    font-family: var(--hand); font-weight: normal;
+    font-size: clamp(36px, 4.6vw, 50px); line-height: 1.1;
+    margin: 0 0 10px;
+  }
+  .section-head p { margin: 0; color: var(--ink-soft); }
+
+  /* features: plain list, no cards */
+  .features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+  .features li { border-top: 1px solid var(--paper-line); padding: 18px 0 20px; }
+  .features h3 { margin: 0 0 4px; font-size: 17.5px; }
+  .features p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+  @media (max-width: 760px) { .features { grid-template-columns: 1fr; } }
+
+  /* layouts */
+  .band { background: var(--paper); border-top: 1px solid var(--paper-line); border-bottom: 1px solid var(--paper-line); }
+  .layouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .layouts figure { margin: 0; }
+  .layouts .shot {
+    background: #fffdf8;
+    border: 1px solid var(--paper-line);
+    border-radius: var(--radius);
+    aspect-ratio: 4 / 3;
+    display: grid; place-items: center;
+    overflow: hidden;
+  }
+  .layouts .shot img { width: 100%; height: 100%; object-fit: contain; }
+  .layouts figcaption { margin-top: 10px; font-size: 15px; color: var(--ink-soft); }
+  .layouts figcaption strong { display: block; font-size: 17px; color: var(--ink); }
+  @media (max-width: 860px) { .layouts { grid-template-columns: 1fr; } }
+
+  .browse {
+    margin-top: 48px;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center;
+  }
+  .browse h3 { font-size: 20px; margin: 0 0 8px; }
+  .browse p { margin: 0; color: var(--ink-soft); }
+  @media (max-width: 860px) { .browse { grid-template-columns: 1fr; } }
+
+  /* themes */
+  .themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 22px; }
+  .themes figure { margin: 0; }
+  .themes .pic { background: var(--paper); border: 1px solid var(--paper-line); border-radius: var(--radius); }
+  .themes .pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+  .themes figcaption { padding: 10px 2px 0; font-size: 14.5px; color: var(--ink-soft); }
+  .themes figcaption strong { display: block; font-family: var(--hand); font-weight: normal; font-size: 27px; line-height: 1.1; color: var(--ink); }
+  @media (max-width: 860px) { .themes { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .themes { grid-template-columns: 1fr; } }
+
+  /* privacy */
+  .privacy {
+    background: var(--sage-deep); color: #f4f1ea;
+    border-radius: 20px;
+    padding: 40px 44px;
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 32px; align-items: start;
+  }
+  .privacy h2 { color: #fff; }
+  .privacy p { margin: 0; }
+  .privacy a { color: #fff; }
+  .privacy a:focus-visible { outline-color: #fff; }
+  .privacy dl { margin: 0; display: grid; gap: 18px; }
+  .privacy dt { font-weight: 600; color: #fff; }
+  .privacy dd { margin: 2px 0 0; font-size: 15.5px; }
+  @media (max-width: 860px) { .privacy { grid-template-columns: 1fr; padding: 30px 24px; } }
+
+  /* install */
+  .install-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .box {
+    background: var(--paper);
+    border: 1px solid var(--paper-line);
+    border-radius: var(--radius);
+    padding: 22px 24px 10px;
+  }
+  .install-first { margin-bottom: 18px; }
+  .box h3 { margin: 0 0 12px; font-size: 17.5px; }
+  .steps { counter-reset: step; list-style: none; margin: 0; padding: 0; }
+  .steps li { counter-increment: step; position: relative; padding-left: 36px; margin-bottom: 12px; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 1px;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--sage-tint); color: var(--sage-deep);
+    font-size: 13.5px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+  .note { font-size: 15px; color: var(--ink-soft); margin: 18px 0 0; }
+  .ui {
+    font-family: var(--body); font-size: .92em;
+    background: #efe7d8; border-radius: 4px; padding: 0 4px;
+  }
+  @media (max-width: 760px) { .install-grid { grid-template-columns: 1fr; } }
+
+  /* faq */
+  .faq { max-width: 780px; }
+  details { border-top: 1px solid var(--paper-line); }
+  details:last-child { border-bottom: 1px solid var(--paper-line); }
+  summary { cursor: pointer; padding: 15px 30px 15px 0; font-weight: 600; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; position: absolute; right: 4px; top: 11px;
+    font-size: 22px; font-weight: 400; color: var(--sage-deep);
+  }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 0 16px; color: var(--ink-soft); }
+
+  /* final */
+  .final { text-align: center; padding: 72px 0 84px; }
+  .final h2 { margin-bottom: 6px; }
+  .final p { margin: 0 0 22px; color: var(--ink-soft); font-size: 15px; }
+  .final .cta { justify-content: center; }
+
+  footer {
+    border-top: 1px solid var(--paper-line);
+    padding: 26px 0 40px;
+    font-size: 14px; color: var(--ink-soft);
+  }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+  footer a { color: var(--ink-soft); }
+  footer .links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Deskette">
+      <img src="site/img/icon.png" alt="" width="34" height="34">
+      <span>Deskette</span>
+    </a>
+    <nav class="links" aria-label="페이지 목차">
+      <a class="sec" href="#features">기능</a>
+      <a class="sec" href="#themes">테마</a>
+      <a href="#install">설치</a>
+      <a class="sec" href="#faq">자주 묻는 질문</a>
+      <a class="lang" id="langLink" href="en/" lang="en" hreflang="en" data-lang-target="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Mac용 무료 앱 · 1.0.0</p>
+      <h1 id="hero-title">책상 위의<br>작은 카세트</h1>
+      <p class="lede">내 Mac에 있는 음악 파일로 테이프를 만듭니다. 테이프를 바탕화면 위 3D 플레이어에 끌어 넣으면 문이 닫히고 재생이 시작됩니다.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/poemulook-dev/deskette/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          무료로 내려받기
+        </a>
+        <span class="sub">처음 열 때 경고가 한 번 뜹니다. <a href="#install">여는 방법</a></span>
+      </div>
+      <ul class="facts">
+        <li>macOS 14 이상</li>
+        <li>Apple Silicon · Intel</li>
+        <li>MP3·FLAC 등 내 음악 파일 재생</li>
+        <li>인터넷 연결 없음</li>
+        <li>한국어·영어</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <!-- TODO(주인): 15초 영상을 찍으면 아래 img를 이 video로 바꾸세요. 재생은 방문자가 누를 때 시작합니다.
+      <video src="site/video/hero.mp4" poster="site/img/hero.webp" width="1100" height="850" controls muted playsinline preload="none"></video> -->
+      <img src="site/img/hero.webp" width="1100" height="850"
+           alt="세이지색 카세트 플레이어에 테이프가 들어 있고, 옆의 줄노트 받침대에 손글씨 라벨 테이프가 놓여 있는 모습">
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="features-title">이렇게 씁니다</h2>
+      <p>플레이어는 창 없이 바탕화면 위에 놓입니다. 조작은 플레이어의 버튼과 메뉴 막대 아이콘으로 합니다.</p>
+    </div>
+    <ul class="features">
+      <li>
+        <h3>바탕화면 위의 3D 플레이어</h3>
+        <p>창 테두리 없이 투명한 배경 위에 놓입니다. 플레이어 바깥의 빈 곳을 클릭하면 뒤에 있는 창이 그대로 클릭됩니다.</p>
+      </li>
+      <li>
+        <h3>끌어 넣으면 재생</h3>
+        <p>테이프를 열린 수납부에 끌어 넣으면 문이 닫히고 재생이 시작됩니다.</p>
+      </li>
+      <li>
+        <h3>플레이어의 버튼</h3>
+        <p>재생, 일시정지, 정지, 되감기, 빨리감기, 꺼내기 버튼이 있습니다. 되감기와 빨리감기는 짧게 누르면 5초씩, 길게 누르면 계속 감깁니다.</p>
+      </li>
+      <li>
+        <h3>손글씨 라벨 믹스테이프</h3>
+        <p>제목과 짧은 메모를 입력하면 종이 라벨에 손글씨 글꼴로 적힙니다. 라벨 색과 곡 순서도 정할 수 있습니다.</p>
+      </li>
+      <li>
+        <h3>리스닝 룸</h3>
+        <p>작은 보조 창에서 재생 시간을 보고 앱 음량을 조절합니다. 테이프 회전음과 창가 빗소리를 음악 뒤에 섞을 수도 있습니다.</p>
+      </li>
+      <li>
+        <h3>가장 오래 들은 테이프</h3>
+        <p>실제로 들은 시간을 기준으로 전체와 월별 순위를 보여 줍니다. 기록은 내 Mac에만 남습니다.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- LAYOUTS -->
+<section class="band" aria-labelledby="layouts-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="layouts-title">책상 구성 세 가지</h2>
+      <p>플레이어 아래의 구성 막대에서 언제든 바꿀 수 있고, 바꾸는 동안에도 음악은 계속 나옵니다.</p>
+    </div>
+    <div class="layouts">
+      <figure>
+        <div class="shot"><img src="site/img/layout-player.webp" width="640" height="420" loading="lazy" alt="플레이어 한 대만 놓인 모습"></div>
+        <figcaption><strong>플레이어</strong>플레이어만 놓습니다.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="site/img/layout-playlist.webp" width="640" height="420" loading="lazy" alt="플레이어 옆 줄노트 받침대에 즐겨찾기 테이프가 놓인 모습"></div>
+        <figcaption><strong>플레이리스트</strong>별표를 켠 테이프가 줄노트 받침대에 놓입니다.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="site/img/layout-shelf.webp" width="780" height="560" loading="lazy" alt="플레이어 뒤에 나무 테이프 진열장이 놓인 모습"></div>
+        <figcaption><strong>진열장</strong>나무 진열장에서 테이프를 꺼내 바로 넣습니다.</figcaption>
+      </figure>
+    </div>
+
+    <div class="browse">
+      <img src="site/img/browse.webp" width="1408" height="654" loading="lazy" alt="손글씨 라벨 테이프들이 가로로 늘어선 보관함 화면">
+      <div>
+        <h3>테이프 보관함</h3>
+        <p>모든 테이프를 넘겨 보거나 검색할 수 있습니다. 별표를 켠 테이프는 줄노트 받침대에 놓이고, 보관함에서 플레이어로 바로 끌어 넣을 수도 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THEMES -->
+<section id="themes" aria-labelledby="themes-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="themes-title">플레이어 여섯 가지</h2>
+      <p>재생 중에 바꿔도 테이프와 재생 위치는 그대로입니다.</p>
+    </div>
+    <div class="themes">
+      <figure>
+        <div class="pic"><img src="site/img/themes/classic.webp" width="512" height="384" loading="lazy" alt=""></div>
+        <figcaption><strong>클래식 세이지</strong>세이지색 빈티지 휴대용 플레이어</figcaption>
+      </figure>
+      <figure>
+        <div class="pic"><img src="site/img/themes/skeleton_lab.webp" width="512" height="384" loading="lazy" alt=""></div>
+        <figcaption><strong>스켈레톤 랩</strong>투명한 몸체와 드러난 기어</figcaption>
+      </figure>
+      <figure>
+        <div class="pic"><img src="site/img/themes/field_recorder.webp" width="512" height="384" loading="lazy" alt=""></div>
+        <figcaption><strong>필드 레코더</strong>금속 보호대와 큰 노브</figcaption>
+      </figure>
+      <figure>
+        <div class="pic"><img src="site/img/themes/sports.webp" width="512" height="384" loading="lazy" alt=""></div>
+        <figcaption><strong>스포츠</strong>노란 몸체와 고무 범퍼</figcaption>
+      </figure>
+      <figure>
+        <div class="pic"><img src="site/img/themes/walnut_deck.webp" width="512" height="384" loading="lazy" alt=""></div>
+        <figcaption><strong>월넛 데크</strong>양옆에 호두나무 판을 댄 데크</figcaption>
+      </figure>
+      <figure>
+        <div class="pic"><img src="site/img/themes/orbit_96.webp" width="512" height="384" loading="lazy" alt=""></div>
+        <figcaption><strong>오르빗 96</strong>90년대풍 유선형 은색 몸체</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section aria-labelledby="privacy-title" style="padding-top: 20px;">
+  <div class="wrap">
+    <div class="privacy">
+      <div>
+        <h2 id="privacy-title">인터넷 연결 없음</h2>
+        <p>계정이 필요 없고, 광고나 사용 기록 수집도 없습니다. <a href="https://github.com/poemulook-dev/deskette/blob/main/PRIVACY.md">개인정보 처리방침</a></p>
+      </div>
+      <dl>
+        <div>
+          <dt>음악 파일은 제자리에</dt>
+          <dd>음악 파일은 원래 자리에서 읽기만 하고, 옮기거나 고치거나 지우지 않습니다.</dd>
+        </div>
+        <div>
+          <dt>내 Mac에만 저장</dt>
+          <dd>보관함, 청취 기록, 자동 백업은 모두 내 Mac에만 저장됩니다.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section id="install" aria-labelledby="install-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="install-title">처음 여는 방법</h2>
+      <p>Deskette는 유료 Apple 개발자 인증서로 서명하지 않은 무료 앱이라, 처음 열 때 macOS 보안 경고가 한 번 뜹니다. 아래 순서를 한 번만 거치면 다음부터는 바로 열립니다.</p>
+    </div>
+
+    <div class="box install-first">
+      <h3>내려받기</h3>
+      <ol class="steps">
+        <li><a href="https://github.com/poemulook-dev/deskette/releases/latest">릴리스 페이지</a>에서 Deskette ZIP 파일(약 41MB)을 내려받아 압축을 풉니다.</li>
+        <li><span class="ui">Deskette.app</span>을 <span class="ui">응용 프로그램</span> 폴더로 옮깁니다.</li>
+      </ol>
+    </div>
+
+    <div class="install-grid">
+      <div class="box">
+        <h3>macOS 14 Sonoma</h3>
+        <ol class="steps">
+          <li>Finder에서 <span class="ui">Deskette.app</span>을 우클릭(또는 Control-클릭)하고 <span class="ui">열기</span>를 고릅니다.</li>
+          <li>확인 창에서 <span class="ui">열기</span>를 한 번 더 누릅니다.</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h3>macOS 15 Sequoia 이상</h3>
+        <ol class="steps">
+          <li><span class="ui">Deskette.app</span>을 더블클릭하고, 경고 창이 뜨면 <span class="ui">완료</span>를 누릅니다.</li>
+          <li><span class="ui">시스템 설정 → 개인정보 보호 및 보안</span>을 열고 아래쪽의 <span class="ui">그래도 열기</span>를 누릅니다.</li>
+          <li><span class="ui">Deskette.app</span>을 다시 엽니다.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">이 경고는 Apple 유료 서명이 없어서 뜨는 것이고, 앱은 인터넷에 연결하지 않습니다. 내려받은 파일이 원본과 같은지 확인하려면 릴리스 페이지에 적힌 SHA-256 값과 비교하면 됩니다.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="band" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>어떤 음악 파일을 재생할 수 있나요?</summary>
+        <p>Mac에 저장된 MP3, WAV, M4A, AAC, AIFF, FLAC 파일입니다. iCloud에만 있고 아직 내려받지 않은 파일은 먼저 Finder에서 내려받아 주세요.</p>
+      </details>
+      <details>
+        <summary>Spotify나 Apple Music, 유튜브 뮤직도 되나요?</summary>
+        <p>지금은 내 Mac에 있는 음악 파일만 재생합니다. 바라는 기능이 있으면 <a href="https://github.com/poemulook-dev/deskette/issues">Issues</a>에 남겨 주세요.</p>
+      </details>
+      <details>
+        <summary>iTunes에서 산 옛날 곡이 재생되지 않아요.</summary>
+        <p>저작권 보호가 걸린 <span class="ui">.m4p</span> 파일은 재생할 수 없습니다. 보호가 없는 파일은 그대로 재생됩니다.</p>
+      </details>
+      <details>
+        <summary>Intel Mac에서도 되나요?</summary>
+        <!-- TODO(주인): Intel Mac에서 직접 확인하면 아래 답을 "네, 됩니다"로 바꾸세요. -->
+        <p>Apple Silicon과 Intel 공용으로 만들었지만, 실제 Intel Mac에서는 아직 확인하지 못했습니다. 써 보신 분의 제보를 기다립니다.</p>
+      </details>
+      <details>
+        <summary>정말 무료인가요?</summary>
+        <p>네. 모든 기능을 쓸 수 있고 광고도 없습니다. 혼자 만든 첫 앱이라, 써 보신 소감을 남겨 주시면 큰 도움이 됩니다.</p>
+      </details>
+      <details>
+        <summary>지우려면 어떻게 하나요?</summary>
+        <p>메뉴 막대 아이콘에서 Deskette를 종료하고 앱을 휴지통에 버리면 됩니다. 보관함과 기록까지 지우려면 <span class="ui">~/Library/Application Support/Deskette</span> 폴더와 <span class="ui">~/Library/Preferences/io.github.poemulook-dev.deskette.plist</span> 파일도 지워 주세요.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" aria-labelledby="final-title">
+  <div class="wrap">
+    <h2 id="final-title">Deskette 1.0.0</h2>
+    <p>무료 · ZIP 41.1MB · macOS 14 이상 · Apple Silicon · Intel</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/poemulook-dev/deskette/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+        무료로 내려받기
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 poemulook-dev · Deskette</span>
+    <span class="links">
+      <a href="https://github.com/poemulook-dev/deskette">GitHub</a>
+      <a href="https://github.com/poemulook-dev/deskette/issues">의견 보내기</a>
+      <a href="https://github.com/poemulook-dev/deskette/blob/main/PRIVACY.md">개인정보 처리방침</a>
+      <a href="site/fonts/OFL-NanumPenScript.txt">나눔손글씨 펜 (OFL)</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  // 방문자가 언어 링크를 누르면 그 선택을 기억합니다. 다음에 첫 주소로 들어와도 같은 언어로 엽니다.
+  document.getElementById("langLink").addEventListener("click", function () {
+    try { localStorage.setItem("deskette-lang", this.getAttribute("data-lang-target")); } catch (e) {}
+  });
+</script>
+</body>
+</html>
