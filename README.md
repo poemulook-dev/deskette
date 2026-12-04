@@ -10,7 +10,7 @@ It's free and it never goes online.
 <!-- TODO(주인): 15초 영상을 GIF로 바꿔 screenshots/hero.gif 로 올린 뒤 아래 줄의 주석을 푸세요. -->
 <!-- ![Deskette on the desktop](screenshots/hero.gif) -->
 
-**[⬇ Download Deskette 1.0.0](https://github.com/poemulook-dev/deskette/releases/latest)** · macOS 14 or later · Apple Silicon & Intel · Free
+**[⬇ Download Deskette 1.0.5](https://github.com/poemulook-dev/deskette/releases/latest)** · macOS 14 or later · Apple Silicon & Intel · Free
 
 Website: <https://poemulook-dev.github.io/deskette/en/>
 
@@ -25,7 +25,7 @@ Website: <https://poemulook-dev.github.io/deskette/en/>
 - **Six player bodies.** Classic Sage, Skeleton Lab, Field Recorder, Sports, Walnut Deck and Orbit 96.
 - **Three desk layouts.** The player on its own, the player with your starred tapes on a lined paper pad, or the player with a wooden tape shelf behind it.
 - **Listening Room.** A small side window that shows the play time and sets the app's own volume. You can also mix in tape whir or rain on a window.
-- **Listening history.** Ranks your tapes by actual listening time, all time and by month. It's stored only on your Mac.
+- **Listening History.** Lives as a tab in the Library alongside Browse and Shelf. Ranks your tapes by actual listening time, all time and by month, and shows per-track listening minutes for the selected tape. It's stored only on your Mac.
 - **Korean and English.** Follows your macOS language.
 
 <!-- TODO(주인): 스크린샷 3장을 screenshots/ 에 올린 뒤 주석을 푸세요. -->
@@ -43,7 +43,7 @@ Deskette plays **your own local files**. It does not connect to Spotify, Apple M
 
 ## Install
 
-1. Download `Deskette-1.0.0.zip` from the [Releases page](https://github.com/poemulook-dev/deskette/releases/latest) and unzip it.
+1. Download `Deskette-1.0.5.zip` from the [Releases page](https://github.com/poemulook-dev/deskette/releases/latest) and unzip it.
 2. Move `Deskette.app` to your **Applications** folder.
 3. Open it for the first time using the steps below.
 
@@ -92,7 +92,7 @@ Deskette reads your music files where they are and never moves, changes or delet
 
 - Local files only. No streaming services yet.
 <!-- TODO(주인): Intel Mac에서 직접 확인하면 아래 줄을 지우세요. -->
-- Built as a Universal app for Apple Silicon and Intel, but not yet tested on a real Intel Mac. Reports are welcome.
+- Built as a Universal app for Apple Silicon and Intel, but I haven't tested it on a real Intel Mac yet. Reports are welcome.
 
 ## Feedback
 

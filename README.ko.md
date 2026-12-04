@@ -10,7 +10,7 @@
 <!-- TODO(주인): 15초 영상을 GIF로 바꿔 screenshots/hero.gif 로 올린 뒤 아래 줄의 주석을 푸세요. -->
 <!-- ![바탕화면 위의 Deskette](screenshots/hero.gif) -->
 
-**[⬇ Deskette 1.0.0 내려받기](https://github.com/poemulook-dev/deskette/releases/latest)** · macOS 14 이상 · Apple Silicon·Intel · 무료
+**[⬇ Deskette 1.0.5 내려받기](https://github.com/poemulook-dev/deskette/releases/latest)** · macOS 14 이상 · Apple Silicon·Intel · 무료
 
 소개 페이지: <https://poemulook-dev.github.io/deskette/>
 
@@ -25,7 +25,7 @@
 - **플레이어 여섯 가지.** 클래식 세이지, 스켈레톤 랩, 필드 레코더, 스포츠, 월넛 데크, 오르빗 96.
 - **책상 구성 세 가지.** 플레이어만 두거나, 별표를 켠 테이프가 놓이는 줄노트 받침대나 나무 진열장을 함께 놓을 수 있습니다.
 - **리스닝 룸.** 재생 시간을 보여 주고 앱 음량을 조절하는 작은 보조 창입니다. 테이프 회전음과 창가 빗소리를 음악 뒤에 섞을 수도 있습니다.
-- **청취 기록.** 실제로 들은 시간을 기준으로 전체·월별 순위를 보여 줍니다. 기록은 내 Mac에만 저장됩니다.
+- **청취 기록.** 보관함에서 넘겨 보기·선반과 함께 탭으로 열립니다. 실제로 들은 시간을 기준으로 전체·월별 테이프 순위와 선택한 테이프의 곡별 청취 분을 보여 줍니다. 기록은 내 Mac에만 저장됩니다.
 - **한국어·영어 지원.** macOS 언어 설정을 따릅니다.
 
 <!-- TODO(주인): 스크린샷 3장을 screenshots/ 에 올린 뒤 주석을 푸세요. -->
@@ -43,7 +43,7 @@ Deskette는 **내가 가진 음악 파일**을 재생하는 앱입니다. Spotif
 
 ## 설치
 
-1. [릴리스 페이지](https://github.com/poemulook-dev/deskette/releases/latest)에서 `Deskette-1.0.0.zip`을 내려받아 압축을 풉니다.
+1. [릴리스 페이지](https://github.com/poemulook-dev/deskette/releases/latest)에서 `Deskette-1.0.5.zip`을 내려받아 압축을 풉니다.
 2. `Deskette.app`을 **응용 프로그램** 폴더로 옮깁니다.
 3. 아래 방법으로 처음 한 번 엽니다.
 
